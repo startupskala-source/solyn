@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Solyn música</title>
+<meta name="claude:search" content="Página de vendas do Solyn, um app de música para Android com pagamento único de R$ 19,90. Tem um vídeo de 34 segundos no topo, um controle de hora que muda a sugestão na tela do celular, os quatro estilos com capas, os botões do player, dúvidas e o preço. Visual em laranja, preto e creme.">
+<meta name="description" content="Solyn, o app de música para Android que sugere o som de cada hora do seu dia. R$ 19,90, pagamento único, acesso vitalício.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff7f1f">
+<link rel="icon" href="img/solyn-simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;600&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:light;--sol:#ff7f1f;--brasa:#e8430a;--noite:#0e0b09;--carvao:#1b1512;--creme:#fff3e6;--areia:#ffe1c4;--tinta:#1a0f08;--cinza:#6b574a;--fumo:#cbbcb0;--lado:20px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--creme);color:var(--tinta);font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,.p,.btn,summary{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(35px,5.2vw,64px)}h2{font-size:clamp(31px,4.2vw,50px)}h3{font-size:21px;letter-spacing:-.025em;line-height:1.2}
+p{text-wrap:pretty}img,video{display:block;max-width:100%}b{font-weight:600}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--tinta)}
+section,footer{position:relative;overflow:clip;padding:clamp(56px,7.5vw,104px) var(--lado)}
+.g{position:relative;max-width:1120px;margin-inline:auto}
+.cab{max-width:680px;margin:0 auto clamp(30px,4.4vw,56px);text-align:center}.cab p{margin-top:14px;color:var(--cinza)}
+
+/* meia-lua da marca, grande, no fundo das faixas laranja */
+.lua{position:absolute;pointer-events:none;border-radius:999px 0 0 999px;transform:rotate(30deg)}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:430px;min-height:64px;margin-inline:auto;padding:16px 26px;border-radius:18px;background:var(--noite);color:#fff;font-size:20px;letter-spacing:-.025em;text-decoration:none;text-align:center;box-shadow:0 5px 0 #000,0 16px 28px rgba(60,20,0,.28);transition:transform .1s,box-shadow .1s,background .15s}
+.btn:hover{background:#2a1d15}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #000,0 6px 12px rgba(60,20,0,.28)}
+.nota{display:block;margin-top:18px;text-align:center;font-size:15px}
+
+/* topo */
+.topo{padding-top:0;background:var(--sol);text-align:center}
+.topo .lua{width:min(46vw,620px);aspect-ratio:1/2;right:-9vw;top:-70px;background:linear-gradient(200deg,#ffb067,#ff8f35 60%,rgba(255,143,53,0))}
+.topo .lua+.lua{right:auto;left:-13vw;top:44%;transform:rotate(210deg);background:linear-gradient(20deg,rgba(255,106,18,0),#ff6a12 70%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px clamp(22px,3.4vw,46px)}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;font:600 26px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none}.marca img{width:56px;height:56px;margin:-8px -9px -8px -13px}
+nav{display:flex;gap:28px}nav a{padding-block:11px;color:inherit;text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.sub{max-width:50ch;margin:clamp(14px,1.8vw,22px) auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;text-wrap:balance}
+.vsl{max-width:min(940px,104vh);margin:clamp(22px,3vw,38px) auto 0;border-radius:22px;overflow:hidden;background:var(--noite);box-shadow:0 0 0 7px var(--noite),0 34px 60px rgba(90,25,0,.38)}
+.tela{position:relative;aspect-ratio:16/9;background:#000}.tela video{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.tempo{display:flex;align-items:center;gap:14px;padding:11px 16px 9px;color:#fff}
+.trilho{flex:1;height:6px;border-radius:6px;background:#3a2c23;overflow:hidden}.trilho i{display:block;height:100%;background:var(--sol);transform:scaleX(0);transform-origin:0 50%}
+.tempo span{min-width:11.5ch;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.som{position:absolute;inset:0;width:100%;display:grid;place-items:end center;padding:0 16px clamp(8px,2.2vw,22px);border:0;background:none;cursor:pointer}
+.som span{display:flex;align-items:center;gap:10px;padding:12px 19px;border-radius:14px;background:#fff;color:var(--tinta);font:600 17px/1.2 Inter,sans-serif;box-shadow:0 4px 0 #cdb9a9}.som svg{width:22px;height:22px}
+.taxa{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:clamp(26px,3vw,36px) 0 16px;font-size:18px}.taxa .p{font-size:clamp(42px,4.8vw,56px);line-height:1}
+
+/* o dia: a faixa inteira muda com a hora */
+#dia{--f:#ffd3a3;--t:var(--tinta);--a:var(--brasa);background:var(--f);color:var(--t);transition:background .6s,color .4s}
+#dia.trabalho{--f:#fff3e6}#dia.corrida{--f:#ff6a12;--a:var(--noite)}#dia.jazz{--f:#0e0b09;--t:#fff;--a:#ff9a4a}
+#astro{position:absolute;left:0;top:0;width:min(54vw,430px);aspect-ratio:1;border-radius:50%;background:linear-gradient(90deg,#ff9a3d 49.4%,transparent 49.4% 50.6%,#ff7a18 50.6%);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+#dia.corrida #astro{background:linear-gradient(90deg,#ffd9b0 49.4%,transparent 49.4% 50.6%,#ffc48a 50.6%)}#dia.jazz #astro{background:linear-gradient(90deg,#c2470f 49.4%,transparent 49.4% 50.6%,#8f3008 50.6%)}
+.dia{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(32px,7vw,96px);align-items:center}
+.dia .hora{margin-top:clamp(28px,4vw,48px);font-size:clamp(84px,11vw,150px);line-height:.95;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.dia .diz{min-height:2.4em;margin-top:10px;font-size:clamp(23px,2.6vw,32px);line-height:1.2;letter-spacing:-.03em}
+.dia .txt>p:not(.p){margin-top:14px;max-width:44ch}
+input[type=range]{appearance:none;width:100%;height:48px;margin:clamp(12px,2vw,24px) 0 0;background:transparent;cursor:grab}input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:color-mix(in srgb,var(--t) 24%,transparent)}input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:color-mix(in srgb,var(--t) 24%,transparent)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:38px;height:38px;margin-top:-14px;border:6px solid var(--f);border-radius:50%;background:var(--t);box-shadow:0 0 0 3px var(--t)}input[type=range]::-moz-range-thumb{width:28px;height:28px;border:6px solid var(--f);border-radius:50%;background:var(--t);box-shadow:0 0 0 3px var(--t)}
+.horas{display:flex;justify-content:space-between;padding-inline:4px;font-size:15px;font-variant-numeric:tabular-nums}
+
+/* celular */
+.fone{position:relative;width:100%;max-width:300px;margin-inline:auto;padding:9px;border-radius:46px;background:#090706;box-shadow:0 0 0 2px #5a4a3f,0 34px 60px rgba(40,12,0,.42)}
+.vidro{position:relative;aspect-ratio:600/1300;border-radius:37px;overflow:hidden;background:var(--noite)}.vidro img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}.vidro img.on{opacity:1}
+.relogio{position:absolute;left:5%;top:.45%;width:20%;height:2.7%;display:grid;place-items:center;background:#0e0b09;color:#fff;font:600 12px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+
+/* estilos */
+.estilos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.estilos h3{display:flex;align-items:center;gap:12px}.estilos h3 span{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:17px;overflow:hidden;background:var(--carvao)}.estilos h3 img{width:100%;height:100%}
+.estilos p{margin:12px 0 16px;color:var(--cinza)}
+.capas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.capas img{width:100%;height:auto;aspect-ratio:1;border-radius:14px}
+
+/* player */
+#player{background:var(--noite);color:#fff}
+.play{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,7vw,100px);align-items:center}
+.botoes{margin-top:clamp(20px,2.6vw,32px)}.botoes li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:center;padding:15px 0;border-top:1px solid #33271f}
+.botoes svg{width:52px;height:52px;padding:13px;border-radius:16px;background:#2a211b;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.botoes li:first-child svg{background:var(--sol);stroke:var(--noite);fill:var(--noite)}
+.botoes p{margin-top:3px;color:var(--fumo);line-height:1.45}
+
+/* preço */
+#oferta{background:var(--sol)}#oferta .lua{width:min(50vw,560px);aspect-ratio:1/2;left:-8vw;bottom:-120px;transform:rotate(210deg);background:linear-gradient(20deg,rgba(255,90,10,0),#ff6410 75%)}
+#oferta .cab p{color:inherit}
+.meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(5px,.9vw,12px);margin-bottom:clamp(26px,3.4vw,40px);text-align:center;font-size:14px}
+.meses i{display:block;aspect-ratio:1;margin-bottom:8px;border-radius:50%;border:2px solid rgba(26,15,8,.5)}.meses li:first-child i{border:0;background:linear-gradient(120deg,var(--noite) 48.6%,transparent 48.6% 51.4%,var(--noite) 51.4%)}.meses li:first-child{font-weight:600}
+.cartao{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:28px;overflow:hidden;background:#fff}
+.cartao>div{display:grid;align-content:center;padding:clamp(26px,4vw,50px)}.cartao>div+div{background:var(--areia);text-align:center}
+.cartao h3{margin-bottom:10px}.nq{white-space:nowrap}.pacote li{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid #f0dfd0;line-height:1.35}.pacote li:last-child{border:0;padding-bottom:0}.pacote svg{flex:none;width:26px;height:26px}
+.valor{font-size:clamp(58px,7.4vw,92px);line-height:1;letter-spacing:-.06em}.un{margin:8px 0 24px;font-size:18px}.garante{margin-top:22px;font-size:15px;text-wrap:balance}
+
+/* depoimentos, dúvidas, rodapé */
+.falas{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.falas figure{flex:0 1 350px;display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:24px;background:#fff}.falas blockquote{margin:0;font-size:18px;overflow-wrap:anywhere}.falas figcaption{margin-top:auto}.falas small{display:block;font-size:15px;color:var(--cinza)}
+.duv{max-width:760px;margin-inline:auto}details{border-bottom:1px solid #ecd2ba}details:first-child{border-top:1px solid #ecd2ba}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 4px 19px 0;font-size:18px;line-height:1.3;letter-spacing:-.02em;list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin-right:4px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg) translate(-3px,-3px)}details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+details p{padding:0 40px 22px 0;color:var(--cinza)}
+footer{padding-block:48px 54px;background:var(--noite);color:var(--fumo);font-size:14px;line-height:1.6;text-align:center}footer .marca{color:#fff}footer p{max-width:76ch;margin:14px auto 0;text-wrap:balance}
+.fixo{display:none}
+
+@media(max-width:900px){.estilos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+@media(max-width:780px){
+ nav{display:none}header{justify-content:center;padding-block:12px 14px}.btn{max-width:none}
+ .vsl{border-radius:16px;box-shadow:0 0 0 5px var(--noite),0 24px 40px rgba(90,25,0,.34)}.tempo{padding:8px 13px}.som span{padding:9px 14px;font-size:15px}.som svg{width:19px;height:19px}
+ .dia .diz{font-size:clamp(19px,5.3vw,28px)}.dia,.play,.cartao{grid-template-columns:minmax(0,1fr)}.dia .txt,.play .txt{text-align:center}.dia .txt>p:not(.p){margin-inline:auto}.dia .hora{margin-top:22px}.dia .diz{min-height:0}.fone{max-width:252px}.relogio{font-size:10px}
+ .botoes{text-align:left}.meses{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px}
+ .fixo{display:block;position:fixed;inset:auto 0 0;z-index:5;padding:10px 16px calc(15px + env(safe-area-inset-bottom,0px));background:var(--creme);border-top:1px solid #ecd2ba;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}.fixo.vai{transform:none;visibility:visible}.fixo .btn{min-height:54px}
+ footer{padding-bottom:118px}
+}
+@media(max-width:480px){.estilos{column-gap:14px}.estilos h3{flex-direction:column;align-items:flex-start;gap:10px}.estilos p{font-size:16px;line-height:1.4;margin:6px 0 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="topo" id="inicio"><i class="lua"></i><i class="lua"></i><div class="g">
+ <header><a class="marca" href="#inicio"><img src="img/solyn-simbolo-preto.svg" alt="" width="56" height="56">Solyn</a><nav aria-label="Seções"><a href="#dia">O seu dia</a><a href="#estilos">Estilos</a><a href="#player">Player</a><a href="#duvidas">Dúvidas</a></nav></header>
+ <h1>A música certa para cada hora do seu dia</h1>
+ <p class="sub">O Solyn é um app de música para Android. Ele olha a hora, sugere o som e toca com um toque.</p>
+ <div class="vsl">
+  <div class="tela" id="tela">
+   <video id="vsl" src="vsl.mp4" poster="img/poster.webp" width="1280" height="720" muted autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noplaybackrate noremoteplayback" tabindex="-1" aria-label="Vídeo de 34 segundos sobre o Solyn"></video>
+   <button class="som" id="som" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><b id="somtxt">Toque para ouvir</b></span></button>
+  </div>
+  <div class="tempo"><div class="trilho"><i id="barra"></i></div><span id="falta">Faltam 0:34</span></div>
+ </div>
+ <div class="taxa"><span class="p" data-preco>R$ 19,90</span><span>uma vez só, acesso vitalício</span></div>
+ <a class="btn compra" href="#oferta">Quero o Solyn</a>
+ <small class="nota">Pague agora e receba no seu e-mail</small>
+</div></section>
+
+<section id="dia"><i id="astro"></i><div class="g dia">
+ <div class="txt">
+  <h2>Arraste a hora e veja o que ele sugere</h2>
+  <p class="p hora" id="hora" aria-hidden="true">7h</p>
+  <p class="p diz" id="diz" aria-live="polite">Comece o dia com louvor</p>
+  <input type="range" id="relogio" min="0" max="23" value="7" aria-label="Hora do dia">
+  <div class="horas" aria-hidden="true"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+ </div>
+ <div class="fone"><div class="vidro" id="casa"><img class="on" src="img/casa-m.webp" data-e="gospel" width="600" height="1300" alt="Tela inicial do Solyn sugerindo louvor"><img src="img/casa-f.webp" data-e="trabalho" width="600" height="1300" alt="Tela inicial do Solyn sugerindo música para o trabalho"><img src="img/casa-p.webp" data-e="corrida" width="600" height="1300" alt="Tela inicial do Solyn sugerindo música para correr"><img src="img/casa-n.webp" data-e="jazz" width="600" height="1300" alt="Tela inicial do Solyn sugerindo jazz"><span class="relogio" id="mini" aria-hidden="true">07:00</span></div></div>
+</div></section>
+
+<section id="estilos"><div class="g">
+ <div class="cab"><h2>Quatro estilos na tela inicial</h2><p>Tocou no estilo, a música começa. Se quiser outra coisa, é só buscar pelo nome.</p></div>
+ <div class="estilos" id="lista"></div>
+</div></section>
+
+<section id="player"><div class="g play">
+ <div class="fone"><div class="vidro" id="toca"></div></div>
+ <div class="txt"><h2>Tudo na mesma tela enquanto toca</h2><ul class="botoes" id="botoes"></ul></div>
+</div></section>
+
+<section id="relatos" hidden><div class="g"><div class="cab"><h2>Quem já usa o Solyn</h2></div><div class="falas" id="falas"></div></div></section>
+
+<section id="oferta"><i class="lua"></i><div class="g">
+ <div class="cab"><h2>Você paga <span class="nq">uma vez</span> e&nbsp;nunca&nbsp;mais</h2></div>
+ <ul class="meses" id="meses" aria-label="Doze meses: pagamento só no primeiro"></ul>
+ <div class="cartao">
+  <div><h3>O que você recebe</h3><ul class="pacote" id="pacote"></ul></div>
+  <div><p class="p valor" data-preco>R$ 19,90</p><p class="un">pagamento único, acesso vitalício</p><a class="btn compra" href="#oferta">Quero o Solyn</a><p class="garante"><b>7 dias para desistir.</b> Pediu, recebeu o dinheiro de volta.</p><p class="garante" id="semlink" hidden>As vendas abrem em breve.</p></div>
+ </div>
+</div></section>
+
+<section id="duvidas"><div class="g"><div class="cab"><h2>Antes de comprar</h2></div><div class="duv">
+ <details open><summary>Funciona no iPhone?</summary><p>Não. O Solyn é só para Android, da versão 8 em diante. Se você usa iPhone, não compre.</p></details>
+ <details><summary>Como eu recebo e instalo?</summary><p>O arquivo do app e o passo a passo vão para o e-mail que você informar no pagamento. O Solyn não fica na Play Store, então o Android pede a sua permissão para instalar. Confira se digitou o e-mail certo e olhe também o spam.</p></details>
+ <details><summary>Tem mensalidade?</summary><p>Não. São <span data-preco>R$ 19,90</span> uma vez só.</p></details>
+ <details><summary>O que quer dizer acesso vitalício?</summary><p>Você paga uma vez e continua usando o app sem pagar de novo. As músicas pela internet vêm do YouTube, que é de outra empresa. Se ele mudar alguma coisa, o Solyn pode precisar de uma atualização para voltar a tocar.</p></details>
+ <details><summary>Precisa de internet?</summary><p>Para buscar e ouvir as músicas online, sim. As músicas que já estão guardadas no seu celular tocam sem internet.</p></details>
+ <details><summary>Preciso entrar com alguma conta?</summary><p>Você pode usar sem conta. Às vezes o YouTube pede um login para liberar a música, e o app abre a tela para você entrar.</p></details>
+ <details><summary>Toda música está lá?</summary><p>Não dá para prometer todas. Algumas não estão disponíveis no Brasil ou podem sair do ar.</p></details>
+ <details><summary>E se eu me arrepender?</summary><p>Você tem 7 dias, contados do recebimento, para desistir e receber o valor de volta. É o seu direito em compras pela internet.</p></details>
+</div></div></section>
+
+<footer><div class="g">
+ <a class="marca" href="#inicio"><img src="img/solyn-simbolo.svg" alt="" width="56" height="56">Solyn</a>
+ <p><span id="responsavel" hidden></span> <span id="email" hidden></span></p>
+ <p>O Solyn não faz parte do YouTube, do Google nem da Meta, e não é patrocinado ou aprovado por essas empresas. Músicas, capas e nomes de artistas pertencem aos seus donos e aparecem aqui como exemplo do que o app mostra.</p>
+ <p>Feito a partir do OpenTune, software de código aberto sob a licença <span class="nq">GPL-3.0</span>. Quem compra pode pedir o <span class="nq">código-fonte</span> respondendo ao e-mail da compra.</p>
+ <p id="medida" hidden>Esta página mede quanto do vídeo foi visto. Se você comprar, essa visita fica ligada à sua compra.</p>
+ <p id="priv" hidden>Esta página usa o Pixel da Meta para medir os anúncios.</p>
+</div></footer>
+<div class="fixo" id="fixo"><a class="btn compra" href="#oferta">Quero o Solyn</a></div>
+
+<script src="config.js"></script>
+<script>
+{
+const C=window.SOLYN||{},$=i=>document.getElementById(i),limpo=t=>String(t??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// medidor: conta quais segundos do vídeo foram vistos e avisa o SkalaData. O código da visita vai junto no pagamento
+const hex20=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join(''),med=/^https?:\/\/[^/]+\/v\/[\w-]{12}$/.test(C.medidor||'')?C.medidor:'',vista=hex20();
+// leva para o pagamento e repassa os códigos de campanha (utm, fbclid) que vieram na página
+const pagar=(()=>{try{const u=new URL(C.checkout);if(u.protocol!='https:')return'';new URLSearchParams(location.search).forEach((v,k)=>{if(/^(utm_|fbclid$|src$|sck$)/.test(k)&&!u.searchParams.has(k))u.searchParams.set(k,v)});if(med)u.searchParams.set('sck','vs'+vista);return u.href}catch{return''}})();
+if(/^\d+$/.test(C.pixel||'')){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.pixel);fbq('track','PageView');$('priv').hidden=false}
+document.querySelectorAll('.compra').forEach(a=>{a.href=pagar||'#oferta';a.addEventListener('click',()=>{if(pagar&&window.fbq)fbq('track','InitiateCheckout',{value:+C.preco||0,currency:'BRL'})})});
+$('semlink').hidden=!!pagar;$('medida').hidden=!med;
+{const p=+C.preco||19.9,t=p.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:p%1?2:0});document.querySelectorAll('[data-preco]').forEach(e=>e.textContent=t)}
+for(const k of['responsavel','email'])if(C[k]){$(k).textContent=C[k];$(k).hidden=false}
+
+// VSL: abre muda; o toque liga o som e recomeça. Sem pausar e sem pular; o tempo mostrado é o real
+{const v=$('vsl'),som=$('som');let falou=false,fim=false,ja=0;
+const toca=()=>v.play().catch(()=>{});
+if(med){const viu=[],ouviu=[];let somEm=null,clique=null,ult='',ant=-1,naTela=true,q=hex20();try{q=localStorage.solynVisita||(localStorage.solynVisita=q)}catch{}
+ const qs=new URLSearchParams(location.search),tam=()=>Math.round(v.duration)||34,bits=a=>Array.from({length:tam()},(_,i)=>a[i]?'1':'0').join('');
+ new IntersectionObserver(e=>{naTela=e.at(-1).isIntersecting},{threshold:.4}).observe($('tela'));
+ const manda=()=>{if(!viu.length&&clique===null)return;const t=JSON.stringify({s:vista,p:q,v:bits(viu),o:bits(ouviu),som:somEm,c:clique,u:{campanha:qs.get('utm_campaign'),anuncio:qs.get('utm_content'),origem:qs.get('utm_source')}});if(t==ult)return;ult=t;if(!navigator.sendBeacon?.(med,new Blob([t],{type:'text/plain'})))fetch(med,{method:'POST',body:t,keepalive:true,mode:'no-cors'}).catch(()=>{})};
+ v.addEventListener('timeupdate',()=>{if(v.paused||document.hidden)return;const s=Math.min(Math.floor(v.currentTime),tam()-1);if(!v.muted||naTela)for(let i=ant>=0&&s-ant==2?s-1:s;i<=s;i++){viu[i]=1;if(!v.muted)ouviu[i]=1}ant=s});
+ v.addEventListener('ended',()=>{if(!v.muted)viu[tam()-1]=ouviu[tam()-1]=1;ant=-1;manda()});
+ som.addEventListener('click',()=>{somEm??=Math.floor(v.currentTime);ant=-1;setTimeout(manda,300)},true);
+ document.addEventListener('click',e=>{if(e.target.closest('.compra')){clique??=Math.floor(v.currentTime);manda()}},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)manda()});addEventListener('pagehide',manda);setInterval(manda,5000)}
+const pinta=()=>{const d=v.duration||34,t=Math.min(v.currentTime,d),f=Math.ceil(d-t);$('barra').style.transform=`scaleX(${t/d})`;$('falta').textContent=fim?'Fim do vídeo':`Faltam 0:${String(f).padStart(2,'0')}`};
+const laco=()=>{pinta();requestAnimationFrame(laco)};laco();
+v.addEventListener('timeupdate',()=>{if(!v.seeking)ja=v.currentTime});
+v.addEventListener('seeking',()=>{if(Math.abs(v.currentTime-ja)>.6&&v.currentTime>.05)v.currentTime=ja});
+v.addEventListener('pause',()=>{if(!v.ended&&!fim&&!document.hidden)setTimeout(toca,60)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!fim)toca()});
+$('tela').addEventListener('contextmenu',e=>e.preventDefault());
+v.addEventListener('ended',()=>{ja=0;if(falou){fim=true;$('somtxt').textContent='Assistir de novo';som.style.display=''}else{v.currentTime=0;toca()}});
+som.addEventListener('click',()=>{falou=true;fim=false;ja=0;v.muted=false;v.currentTime=0;som.style.display='none';v.play().catch(()=>{v.muted=true;som.style.display='';toca()})})}
+
+// a hora do dia: mesmas faixas e frases do app. Abre na hora de quem está vendo
+const FALA={gospel:'Comece o dia com louvor',trabalho:'Música para render no trabalho',corrida:'Calce o tênis e aumente o som',jazz:'Um jazz para desacelerar'},estilo=h=>h>=5&&h<=8?'gospel':h>=9&&h<=16?'trabalho':h>=17&&h<=19?'corrida':'jazz';
+const dia=()=>{const h=+$('relogio').value,e=estilo(h),s=$('dia'),k=(h-5)/14.5,noite=e=='jazz',q=noite?(h>=20?(h-20)/9:(h+4)/9):k,W=s.clientWidth,a=$('astro').offsetWidth;
+ s.className=e;$('hora').textContent=h+'h';$('mini').textContent=String(h).padStart(2,'0')+':00';if($('diz').textContent!=FALA[e])$('diz').textContent=FALA[e];$('relogio').setAttribute('aria-valuetext',`${h} horas: ${FALA[e]}`);
+ document.querySelectorAll('#casa img').forEach(i=>i.classList.toggle('on',i.dataset.e==e));
+ $('astro').style.transform=`translate(${W*(W>780?.55+.33*q:.18+.64*q)-a/2}px,${s.clientHeight*(.62-.50*Math.sin(Math.PI*Math.min(1,Math.max(0,q))))-a/2}px) rotate(${30+h*9}deg)`};
+$('relogio').value=new Date().getHours();$('relogio').addEventListener('input',dia);addEventListener('resize',dia);dia();addEventListener('load',dia);
+
+$('lista').innerHTML=[['gospel','Gospel','Louvor e adoração'],['trabalho','Para trabalhar','Foco sem distração'],['corrida','Para correr','Ritmo para a corrida'],['jazz','Jazz','Para desacelerar']].map(([e,t,p])=>`<article><h3><span><img src="img/arte-${e}.webp" alt="" width="54" height="54"></span>${t}</h3><p>${p}</p><div class="capas">${[0,1,2,3].map(i=>`<img src="img/${e}${i}.webp" width="320" height="320" fetchpriority="low" decoding="async" alt="Capa de playlist de ${t.toLowerCase()}">`).join('')}</div></article>`).join('');
+
+// tela tocando: quadros reais do app, um depois do outro, só enquanto aparece
+{const n=8;$('toca').innerHTML=[...Array(n)].map((_,i)=>`<img src="img/toca${i}.webp" class="${i?'':'on'}" width="600" height="1300" fetchpriority="low" decoding="async" alt="${i?'':'Player do Solyn tocando Cherokee, de Clifford Brown'}">`).join('');
+const f=$('toca').children;let k=0,ve=false;new IntersectionObserver(e=>{ve=e.at(-1).isIntersecting}).observe($('toca'));if(!calmo)setInterval(()=>{if(!ve||document.hidden)return;f[k].classList.remove('on');k=(k+1)%n;f[k].classList.add('on')},900)}
+
+$('botoes').innerHTML=[
+ ['<path d="M7 5l12 7-12 7z"/>','Tocar','Pausar, voltar e pular, com botões grandes.'],
+ ['<path d="M4 6h11M4 11h11M4 16h6M17 13v6M14 16h6"/>','Fila','Veja o que vem depois e mude a ordem.'],
+ ['<path d="M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10z"/>','Temporizador','A música para sozinha na hora que você escolher.'],
+ ['<path d="M5 6h14M5 11h14M5 16h8"/>','Letras','Acompanhe a letra, quando a música tiver.'],
+ ['<path d="M12 19.500S4 14.700 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300c0 5.400-8 10.200-8 10.200z"/>','Curtir','Guarde as que você gosta para achar depois.']
+].map(([d,t,p])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><div><h3>${t}</h3><p>${p}</p></div></li>`).join('');
+
+$('meses').innerHTML=[...Array(12)].map((_,i)=>`<li><i></i>${i?'R$ 0':'1 vez'}</li>`).join('');
+$('pacote').innerHTML=['O app Solyn, para Android','Uso vitalício, sem mensalidade','Sugestão de música para cada hora','Instalador e passo a passo no seu e-mail'].map(t=>`<li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#ff7f1f"/><path d="M7.500 13.400l3.800 3.800 7.200-8" fill="none" stroke="#1a0f08" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join('');
+{const l=(Array.isArray(C.depoimentos)?C.depoimentos:[]).filter(d=>d&&d.nome&&d.texto);if(l.length){$('relatos').hidden=false;$('falas').innerHTML=l.map(d=>`<figure><blockquote>${limpo(d.texto)}</blockquote><figcaption><b>${limpo(d.nome)}</b><small>${limpo(d.quem)}</small></figcaption></figure>`).join('')}}
+
+// barra do celular aparece depois do vídeo e some na oferta
+const vis=new Set(),fx=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id));$('fixo').classList.toggle('vai',!vis.size)});['inicio','oferta'].forEach(i=>fx.observe($(i)));
+}
+</script>
+</body>
+</html>
